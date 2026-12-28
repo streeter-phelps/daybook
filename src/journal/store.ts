@@ -123,6 +123,24 @@ export function deleteEntry(entry: Entry): boolean {
   return true
 }
 
+/** Adds entries, and any unsaved edits to them, without a notice. */
+export function addEntries(added: Entry[], drafts: Drafts = {}): boolean {
+  const ids = new Set(added.map((e) => e.id))
+  const others = readEntries().filter((e) => !ids.has(e.id))
+  if (!commitEntries(sort([...others, ...added]))) return false
+  Object.entries(drafts).forEach(([id, draft]) => setDraft(id, draft))
+  return true
+}
+
+/** Removes entries and their unsaved edits, returning both so they can be restored. */
+export function removeEntries(removed: Entry[]): { entries: Entry[]; drafts: Drafts } | null {
+  const ids = new Set(removed.map((e) => e.id))
+  const drafts = Object.fromEntries(Object.entries(readDrafts()).filter(([key]) => ids.has(key)))
+  if (!commitEntries(readEntries().filter((e) => !ids.has(e.id)))) return null
+  Object.keys(drafts).forEach((id) => setDraft(id, null))
+  return { entries: removed, drafts }
+}
+
 export function discardDraft(key: string) {
   const draft = store.get().drafts[key]
   if (!draft || !setDraft(key, null)) return

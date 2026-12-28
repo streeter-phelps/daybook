@@ -398,6 +398,24 @@ a.tag:hover {
   margin-top: 1.25rem;
 }
 
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.5rem;
+}
+
+.sample-notice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-top: 1.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius);
+  background: var(--selected);
+}
+
 /* Shell: each pane scrolls on its own */
 
 .app {

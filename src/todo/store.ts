@@ -74,13 +74,23 @@ export function toggleTask(task: Task) {
   }
 }
 
-export function deleteTasks(removed: Task[]) {
+/** Adds tasks, replacing any with the same id, without a notice. */
+export function addTasks(added: Task[]): boolean {
+  const ids = new Set(added.map((t) => t.id))
+  return change((tasks) => [...tasks.filter((t) => !ids.has(t.id)), ...added])
+}
+
+export function removeTasks(removed: Task[]): boolean {
   const ids = new Set(removed.map((t) => t.id))
-  if (!change((tasks) => tasks.filter((t) => !ids.has(t.id)))) return
+  return change((tasks) => tasks.filter((t) => !ids.has(t.id)))
+}
+
+export function deleteTasks(removed: Task[]) {
+  if (!removeTasks(removed)) return
   notify({
     message: removed.length === 1 ? 'Task deleted' : `${removed.length} tasks deleted`,
     undo: () => {
-      if (change((tasks) => [...tasks.filter((t) => !ids.has(t.id)), ...removed])) notify(null)
+      if (addTasks(removed)) notify(null)
     },
   })
 }

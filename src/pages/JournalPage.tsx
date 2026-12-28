@@ -3,6 +3,7 @@ import MoodFace from '../journal/MoodFace'
 import { setDraft, useJournal } from '../journal/store'
 import { MOODS, blankFields, label, type Mood } from '../journal/types'
 import { useJournalLink } from '../journal/useJournalLink'
+import { LoadSampleButton, SampleNotice } from '../sample/SampleControls'
 import { formatDay, recentDays, today } from '../shared/dates'
 import { notify } from '../shared/notices'
 
@@ -16,15 +17,19 @@ export default function JournalPage() {
       <title>Journal · Daybook</title>
       <h1>{formatDay(day, { weekday: 'long' })}</h1>
       <p className="subtitle">{formatDay(day, { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+      <SampleNotice />
       <CheckIn day={day} />
       <Week day={day} />
       {entries.length === 0 && (
         <section className="empty">
           <h2>Your first entry starts here</h2>
           <p>Pick a mood above, or write a few lines about today.</p>
-          <Link to="/journal/new" className="button primary">
-            Write an entry
-          </Link>
+          <div className="empty-actions">
+            <Link to="/journal/new" className="button primary">
+              Write an entry
+            </Link>
+            <LoadSampleButton />
+          </div>
         </section>
       )}
     </div>

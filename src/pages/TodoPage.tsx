@@ -1,4 +1,5 @@
 import { Search } from 'lucide-react'
+import { LoadSampleButton, SampleNotice } from '../sample/SampleControls'
 import { today } from '../shared/dates'
 import { notify } from '../shared/notices'
 import { matchesQuery, useFilters } from '../shared/useFilters'
@@ -68,6 +69,7 @@ export default function TodoPage() {
       <h1>Todo</h1>
       <p className="subtitle">{summary(tasks, day)}</p>
 
+      <SampleNotice />
       <TaskComposer
         onAdded={(task) => {
           if (status === 'completed' || !matches(task))
@@ -205,6 +207,7 @@ function EmptyMessage({ tasks, status, narrowed, matched }: EmptyProps) {
     <section className="empty">
       <h2>{heading}</h2>
       <p>{text}</p>
+      {tasks.length === 0 && <LoadSampleButton />}
     </section>
   )
 }

@@ -49,7 +49,7 @@ Daybook combines a daily journal and a todo list in one app. It is for people wh
 - **Application:** <https://daybook-gamma-livid.vercel.app>
 - **Source code:** <https://github.com/streeter-phelps/daybook>
 
-The demo opens empty. Anything you add is saved only in your own browser.
+The demo opens empty. Choose **Load sample data** to fill it with example entries and tasks. Anything you add is saved only in your own browser.
 
 ## Key Features
 
@@ -74,6 +74,7 @@ The demo opens empty. Anything you add is saved only in your own browser.
 - **Light and dark themes:** follows the system setting until the user chooses one, then remembers the choice.
 - **Responsive layout:** three panes on wide screens, an icon sidebar on tablets, and a single pane with bottom tabs on phones.
 - **Undo:** available for 10 seconds after deleting an entry, discarding a draft, or completing, deleting or clearing tasks.
+- **Sample data:** one click fills empty sections with example content, and another removes it without affecting anything the user wrote.
 - **Filters in the URL:** results survive a refresh and the Back button.
 - **Keyboard and screen reader support:** visible focus styles, labelled controls, a skip link, status messages, <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>S</kbd> to save a journal entry, and <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Enter</kbd> to save an entry or a task edit.
 
@@ -226,6 +227,9 @@ daybook/
 │   │   ├── JournalLayout.tsx    Entry list beside the open page
 │   │   ├── JournalPage.tsx      Mood check-in and last 7 days
 │   │   └── TodoPage.tsx         Task list and filters
+│   ├── sample/
+│   │   ├── SampleControls.tsx   Load button and sample notice
+│   │   └── sampleData.ts        Example entries and tasks
 │   ├── shared/
 │   │   ├── TagInput.tsx         Tag field used by both sections
 │   │   ├── commitFocusedInput.ts  Saves a half-typed tag
@@ -409,7 +413,6 @@ As with any website, the hosting provider receives standard request information 
 None of the following is implemented yet:
 
 - [ ] Export and import, so data can be backed up or moved
-- [ ] A sample data option for people viewing the demo
 - [ ] An automated test suite, run by GitHub Actions on each push
 - [ ] Automatic deployment from GitHub
 - [ ] Charts of mood, sleep and energy over time
