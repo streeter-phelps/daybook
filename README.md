@@ -449,6 +449,6 @@ This repository does not currently include a license. Without one, default copyr
 
 ## Acknowledgments
 
-- **[Claude Code](https://claude.com/claude-code)**, Anthropic's AI coding tool, was used extensively in this project. It generated the application code, browser checks, deployment configuration and documentation from the author's requirements and feedback.
+- **[Claude Code](https://claude.com/claude-code)**, Anthropic's AI coding tool, was used in this project. It generated the application code, browser checks, deployment configuration and documentation from the author's requirements and feedback.
 - Evernote's multi-pane layout inspired the interface. Daybook is not affiliated with Evernote.
 - [Lucide](https://lucide.dev) provides the icons, and [Figtree](https://fonts.google.com/specimen/Figtree) is the typeface, packaged by [Fontsource](https://fontsource.org).
